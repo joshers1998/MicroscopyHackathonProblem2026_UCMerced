@@ -1,9 +1,9 @@
 # Defect-Induced Electronic States in MoS<sub>2</sub> Using Conductive Atomic Force Microscopy
 ## Machine Learning for Microscopy Hackathon 3 Challenge, from University of California Merced (UC Merced)
 
-This challenge involves analyzing raw conductive atomic force microscopy (C-AFM) current scans of defect impurities (hereafter labeled as "defects") on exfoliated MoS<sub>2</sub> flakes. The aim for this challenge is to develop a machine learning framework capable of automatically identifying, tracking, and classifying defects based on their current output at a range of voltages. This includes correcting for spatial drift, extracting the current response of defects as a function of applied bias voltage, and comparing their electronic behavior with that of the surrounding surface. Ultimately, the framework should identify voltage ranges associated with observable defects, including their mid-gap states, and without prior knowledge of the defect locations or characteristic voltages.
+This challenge involves analyzing raw conductive atomic force microscopy (C-AFM) current scans of defect impurities (hereafter labeled as "defects") on exfoliated MoS<sub>2</sub> flakes. The aim for this challenge is to develop a machine learning framework capable of automatically identifying, tracking, and classifying defects based on their current output at a range of voltages. This includes correcting for spatial drift, extracting the current response of defects as a function of applied bias voltage, and comparing their electronic behavior with that of the surrounding surface. Ultimately, the framework should identify voltage ranges associated with observable defects, including their potential mid-gap states, and without prior knowledge of the defect locations or characteristic voltages.
 
-Below is information about the raw files and how to extract the data needed for the challenge, along with experimental information for reference. Challenge authors' emails can be found below if issues arise that need to be immediately addressed.
+Below is information about the raw files and how to extract the data needed for the challenge, along with experimental information for reference.
 
 ---
 
@@ -28,20 +28,9 @@ ML-SPM Hackathon 3 (2026) Sets/
 
 ---
 
-## 2. Experiment Summary
+## 2. Experiment Notes
 
-- **Sample:** Exfoliated flakes from flux-grown MoS<sub>2</sub> (*2D Semiconductors*) onto a gold substrate (*Ted Pella*), with atomic-scale defects
-- **Technique:** Conductive AFM (C-AFM), contact mode. The local current is mapped at fixed bias.
-- **Bias range:** −2.0 V to +2.0 V in 0.1 V steps (**41 bias values**)
-- **Repeats:** 2 complete scans per bias voltage (**82 scans per dataset**)
-- **Scan pixels:** 256 × 256 px
-- **Scan rate:** 15.62 Hz
-  - Dataset 1-2: 85 × 85 nm<sup>2</sup>, approximate scan speed 2655.4 nm/s
-  - Dataset 3-4: 10 × 10 nm<sup>2</sup>, approximate scan speed 312.4 nm/s
-- **AFM Instrument:** Cypher VRS, *Asylum Research*, *Oxford Instruments*
-- **Scanning probe / tip:** Conductive diamond coated AFM probes, CDT-CONTR probes, *Nanosensors*
-
-**Note:** The sample is biased to induce a current flow through the tip-sample junction. A positive bias raises the sample potential relative to the tip: electrons flow from the tip into the sample, and conventional current flows from the sample to the tip. Typical sign for the recorded current follows the sign of the applied bias. 
+- The sample is biased to induce a current flow through the tip-sample junction. 
 
 ---
 
@@ -61,10 +50,10 @@ The ordering of the scans is detailed in the table below:
 |---|---|
 | Dataset 1 (files 0024-0105) | 85 × 85 nm<sup>2</sup> scans of two defects subjected to discrete bias voltage steps of -0.1 V from +2 V to -2 V|
 | Dataset 2 (files 0106-0187) | 85 × 85 nm<sup>2</sup> scans of two defects (same as dataset 1) subjected to discrete bias voltage steps of +0.1 V from -2 V to +2 V|
-| Dataset 3 (files 0481-0562) | 10 × 10 nm<sup>2</sup> scans of two defects subjected to discrete bias voltage steps of -0.1 V from +2 V to -2 V|
-| Dataset 4 (files 0563-0644) | 10 × 10 nm<sup>2</sup> scans of two defects (same as dataset 3) subjected to discrete bias voltage steps of +0.1 V from -2 V to +2 V|
+| Dataset 3 (files 0481-0562) | 10 × 10 nm<sup>2</sup> scans of one defects subjected to discrete bias voltage steps of -0.1 V from +2 V to -2 V|
+| Dataset 4 (files 0563-0644) | 10 × 10 nm<sup>2</sup> scans of one defects (same as dataset 3) subjected to discrete bias voltage steps of +0.1 V from -2 V to +2 V|
 
-**Note:** Datasets 1 and 2 cover the same defects with opposite sweep directions, as do Datasets 3 and 4. Datasets 1 and 3 sweep from +2 V to −2 V and Datasets 2 and 4 from −2 V to +2 V. Comparing the two directions can help separate drift, tip changes and hysteresis from real bias-dependent contrast.
+**Note:** Datasets 1 and 2 cover the same defects with opposite sweep directions, as do Datasets 3 and 4. Datasets 1 and 3 sweep from +2 V to −2 V and Datasets 2 and 4 from −2 V to +2 V.
 
 ---
 
